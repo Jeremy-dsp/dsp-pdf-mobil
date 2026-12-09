@@ -84,6 +84,23 @@ if ("launchQueue" in window) {
   });
 }
 
+// Android-App (Capacitor): «Öffnen mit» / «Teilen» an die App
+const NATIVE = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()
+  ? window.Capacitor.Plugins.DspFiles : null;
+if (NATIVE) {
+  NATIVE.addListener("incoming", async (d) => {
+    try {
+      const r = await fetch(d.url);
+      openBytes(new Uint8Array(await r.arrayBuffer()), d.name || "Dokument.pdf");
+    } catch (e) { toast("PDF konnte nicht geöffnet werden"); }
+  });
+}
+function toB64(bytes) {
+  let s = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
 if (new URLSearchParams(location.search).has("geteilt") && "caches" in window) {
   (async () => {
     const c = await caches.open("dsp-share");
@@ -689,7 +706,14 @@ async function save() {
     const file = new File([out], name, { type: "application/pdf" });
     S.items = [];
     S.scaleChanged = false;
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    if (NATIVE) {
+      const data = toB64(out);
+      sheet("Speichern", `<label class="row"><input type="radio" name="how" value="saveAs" checked> Speichern unter …</label>
+        <label class="row"><input type="radio" name="how" value="share"> Teilen (Mail, Teams …)</label>`, () => {
+        const how = $("#sheetBody").querySelector("input[name=how]:checked").value;
+        NATIVE[how]({ data, name }).then(() => { if (how === "saveAs") toast("Gespeichert"); }).catch(() => {});
+      });
+    } else if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try { await navigator.share({ files: [file], title: name }); } catch (_) { /* abgebrochen */ }
     } else {
       const a = document.createElement("a");
@@ -726,5 +750,5 @@ function textOps(text, x, y, ang, C) {
 }
 
 // Offline-Betrieb
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");
+if ("serviceWorker" in navigator && location.protocol === "https:" && !NATIVE) navigator.serviceWorker.register("sw.js");
 window.addEventListener("beforeunload", (e) => { if (S.items.length) { e.preventDefault(); e.returnValue = ""; } });
