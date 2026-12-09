@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="dsp PDF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<title>dsp PDF-Editor mobil</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img class="logo" src="icons/dsp-logo.svg" alt="dsp"><b class="brand">PDF</b>
+  <span id="fname">Kein PDF geöffnet</span>
+  <button class="ic" data-ic="folder-open" id="btnOpen" title="PDF öffnen" aria-label="PDF öffnen"></button>
+  <button class="ic" data-ic="share-2" id="btnSave" title="Speichern / Teilen" aria-label="Speichern oder teilen" disabled></button>
+  <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+</header>
+
+<main id="viewer">
+  <div id="pages"></div>
+  <div id="empty">
+    <img src="icons/icon-192.png" alt="" width="96" height="96">
+    <p><b>dsp PDF-Editor mobil</b></p>
+    <p>Pläne ansehen, messen und kommentieren.</p>
+    <button class="pri" id="btnOpen2">PDF öffnen</button>
+  </div>
+</main>
+
+<div id="measure" hidden>
+  <span id="measureVal"></span>
+</div>
+
+<nav id="tools" aria-label="Werkzeuge">
+  <button class="ic tool on" data-tool="hand" data-ic="hand" title="Verschieben und Auswählen"></button>
+  <span class="sep"></span>
+  <button class="ic tool" data-tool="rect" data-ic="square" title="Rechteck"></button>
+  <button class="ic tool" data-tool="ellipse" data-ic="circle" title="Ellipse"></button>
+  <button class="ic tool" data-tool="cloud" data-ic="revcloud" title="Wolke"></button>
+  <button class="ic tool" data-tool="line" data-ic="minus" title="Linie"></button>
+  <button class="ic tool" data-tool="arrow" data-ic="move-up-right" title="Pfeil"></button>
+  <button class="ic tool" data-tool="ink" data-ic="pen-tool" title="Freihand"></button>
+  <button class="ic tool" data-tool="note" data-ic="sticky-note" title="Kommentar"></button>
+  <span class="sep"></span>
+  <button class="ic tool" data-tool="distance" data-ic="distance" title="Distanz messen"></button>
+  <button class="ic tool" data-tool="area" data-ic="area" title="Fläche messen"></button>
+  <button class="ic" id="btnScale" data-ic="ruler" title="Massstab"><small id="scaleLbl">1:100</small></button>
+  <span class="sep"></span>
+  <button class="ic" id="btnColor" title="Farbe"><i id="colorDot"></i></button>
+  <button class="ic" id="btnUndo" data-ic="undo-2" title="Rückgängig"></button>
+  <button class="ic" id="btnDel" data-ic="trash" title="Auswahl löschen" disabled></button>
+</nav>
+
+<div id="toast" role="status"></div>
+
+<div id="sheet" hidden>
+  <div class="card">
+    <h3 id="sheetTitle"></h3>
+    <div id="sheetBody"></div>
+    <div class="row end"><button id="sheetCancel">Abbrechen</button><button class="pri" id="sheetOk">OK</button></div>
+  </div>
+</div>
+
+<script src="vendor/pdf-lib.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
