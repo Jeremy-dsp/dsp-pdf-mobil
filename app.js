@@ -84,6 +84,19 @@ if ("launchQueue" in window) {
   });
 }
 
+if (new URLSearchParams(location.search).has("geteilt") && "caches" in window) {
+  (async () => {
+    const c = await caches.open("dsp-share");
+    const r = await c.match("shared.pdf");
+    history.replaceState(null, "", location.pathname);
+    if (!r) return;
+    const name = decodeURIComponent(r.headers.get("X-Name") || "Dokument.pdf");
+    const bytes = new Uint8Array(await r.arrayBuffer());
+    await c.delete("shared.pdf");
+    openBytes(bytes, name);
+  })();
+}
+
 async function openBytes(bytes, name) {
   if (S.items.length && !confirm("Nicht gespeicherte Anmerkungen verwerfen?")) return;
   S.bytes = bytes;
