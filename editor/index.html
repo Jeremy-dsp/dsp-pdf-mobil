@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dsp PDF-Editor</title>
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="header">
+  <div class="brand"><img src="icons/dsp-logo.svg" alt="dsp"><span>PDF-Editor</span><small>Web</small></div>
+  <nav id="tabs"></nav>
+  <div id="fname">Kein Dokument</div>
+</header>
+<div id="ribbon"></div>
+<div id="searchbar" hidden>
+  <input id="q" placeholder="Suchen …" autocomplete="off">
+  <button class="ic" data-ic="chevron-up" data-tip="Vorheriger Treffer (Shift+F3)" id="qPrev"></button>
+  <button class="ic" data-ic="chevron-down" data-tip="Nächster Treffer (F3)" id="qNext"></button>
+  <span id="qInfo"></span>
+  <button class="ic" data-ic="x" data-tip="Suche schliessen (Esc)" id="qClose"></button>
+</div>
+<main>
+  <aside id="left">
+    <div class="ltabs"><button data-l="thumbs" class="on">Seiten</button><button data-l="outline">Lesezeichen</button><button data-l="layers">Layer</button></div>
+    <div id="thumbs" class="lpane"></div>
+    <div id="outline" class="lpane" hidden></div>
+    <div id="layers" class="lpane" hidden></div>
+  </aside>
+  <section id="viewer" tabindex="0">
+    <div id="pages"></div>
+    <div id="empty">
+      <img src="icons/dsp-logo.svg" alt="">
+      <h1>PDF-Editor</h1>
+      <p>PDF hierher ziehen oder</p>
+      <button class="pri" id="openBig">PDF öffnen</button>
+      <p class="mute">Die Datei bleibt auf deinem Computer. Es wird nichts hochgeladen.</p>
+    </div>
+  </section>
+  <aside id="right">
+    <div class="rhead">Anmerkungen <span id="annCount"></span></div>
+    <div id="annlist"></div>
+  </aside>
+</main>
+<footer id="status"><span id="msg">Bereit</span><span id="pageInfo"></span><span id="zoomInfo"></span></footer>
+<div id="tip" hidden></div>
+<div id="modal" hidden><div class="box"><h3 id="mTitle"></h3><div id="mBody"></div>
+  <div class="row end"><button id="mCancel">Abbrechen</button><button class="pri" id="mOk">OK</button></div></div></div>
+<div id="menu" hidden></div>
+<input type="file" id="file" accept="application/pdf,.pdf" hidden>
+<input type="file" id="file2" accept="application/pdf,.pdf" hidden>
+<script src="vendor/pdf-lib.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
